@@ -36,7 +36,8 @@ public class Developer {
     private String phoneNumber;
 
     @Column(name = "bio",
-            nullable = false)
+            nullable = false,
+            length = 2000)
     private String bio;
 
     @ManyToMany(fetch = FetchType.LAZY)
@@ -45,7 +46,7 @@ public class Developer {
             joinColumns = @JoinColumn(name = "developer_id"),
             inverseJoinColumns = @JoinColumn(name = "skill_id")
     )
-    private List<Skill> skills;
+    private List<Skill> skills = new ArrayList<>();
 
     @Column(name = "linkedin_url")
     private String linkedInURL;
@@ -64,11 +65,11 @@ public class Developer {
 
     @OneToMany(mappedBy = "developer", fetch =  FetchType.LAZY)
     @JsonIgnore
-    private List<ProjectMember> projectsEnrolled;
+    private List<ProjectMember> projectsEnrolled = new ArrayList<>();
 
     @OneToMany(mappedBy = "owner", fetch =  FetchType.LAZY)
     @JsonIgnore
-    private List<Project> projectsOwned;
+    private List<Project> projectsOwned = new ArrayList<>();
 
     @Column(name = "years_of_experience")
     private Double yearsOfExperience;
@@ -131,6 +132,10 @@ public class Developer {
     }
     public List<Skill> getSkills() {
         return skills;
+    }
+
+    public void setSkills(List<Skill> skills) {
+        this.skills = skills != null ? new ArrayList<>(skills) : new ArrayList<>();
     }
 
     public void addSkills(List<Skill> skills) {
@@ -202,6 +207,6 @@ public class Developer {
     }
 
     public int getActiveProjectCount() {
-        return projectsOwned.size();
+        return projectsOwned == null ? 0 : projectsOwned.size();
     }
 }
